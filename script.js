@@ -13,3 +13,32 @@ closeMenu.onclick = () => {
     closeMenu.classList.remove('show');
     menuBars.style.display = 'block';
 };
+
+
+const form = document.querySelector("form");
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault(); // to make form not reload after submitting
+
+    // getting the values
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    if (name === "") {
+        alert("Name cannot be empty!");
+        return;
+    }
+
+    if (email === "") {
+        alert("Enter a valid email address!");
+        return;
+    }
+
+    if (message === "") {
+        alert("Message cannot be empty!");
+        return;
+    }
+
+    alert("Form submitted successfully!");
+});
